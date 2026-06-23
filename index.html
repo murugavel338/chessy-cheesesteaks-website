@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chessy Cheesesteaks — Anna Nagar, Chennai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --steak-red:#D62828;
+    --steak-red-dark:#A91E1E;
+    --cheese-gold:#FFB627;
+    --char-black:#1B1B1B;
+    --hoagie-cream:#FFF4E0;
+    --grill-brown:#5A2E20;
+    --pepper-green:#4C8C4A;
+    --max-w:1140px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans',sans-serif;
+    background:var(--hoagie-cream);
+    color:var(--char-black);
+    overflow-x:hidden;
+  }
+  .display{font-family:'Bungee',sans-serif;}
+  .mono{font-family:'Space Mono',monospace;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:var(--max-w);margin:0 auto;padding:0 24px;}
+  a{text-decoration:none;color:inherit;}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:0.78rem;
+    font-weight:700;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-family:'Bungee',sans-serif;
+    font-size:0.95rem;
+    letter-spacing:0.01em;
+    border:3px solid var(--char-black);
+    transition:transform .15s ease, box-shadow .15s ease;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{background:var(--steak-red);color:var(--hoagie-cream);box-shadow:5px 5px 0 var(--char-black);}
+  .btn-primary:hover{box-shadow:7px 7px 0 var(--char-black);}
+  .btn-secondary{background:var(--cheese-gold);color:var(--char-black);box-shadow:5px 5px 0 var(--char-black);}
+  .btn-secondary:hover{box-shadow:7px 7px 0 var(--char-black);}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--char-black);
+    border-bottom:4px solid var(--cheese-gold);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:var(--max-w);margin:0 auto;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Bungee',sans-serif;
+    color:var(--hoagie-cream);
+    font-size:1.1rem;
+  }
+  .logo span{color:var(--cheese-gold);}
+  .nav-tag{
+    font-family:'Space Mono',monospace;
+    font-size:0.7rem;
+    color:var(--hoagie-cream);
+    opacity:0.7;
+    display:none;
+  }
+  @media(min-width:640px){.nav-tag{display:inline;}}
+  .nav-cta{
+    background:var(--cheese-gold);
+    color:var(--char-black);
+    font-family:'Bungee',sans-serif;
+    font-size:0.8rem;
+    padding:10px 18px;
+    border-radius:999px;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    background:var(--char-black);
+    color:var(--hoagie-cream);
+    position:relative;
+    padding:64px 0 0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+    padding-bottom:90px;
+  }
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;padding-bottom:60px;}
+  }
+  .hero-eyebrow{color:var(--cheese-gold);margin-bottom:18px;}
+  .hero h1{
+    font-size:clamp(2.4rem,6vw,4.1rem);
+    line-height:1.04;
+    margin-bottom:22px;
+  }
+  .hero h1 .hl{color:var(--steak-red);-webkit-text-stroke:1.5px var(--cheese-gold);}
+  .hero p.sub{
+    font-size:1.08rem;
+    line-height:1.6;
+    max-width:480px;
+    margin-bottom:32px;
+    opacity:0.92;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:16px;}
+
+  .hero-visual{position:relative;display:flex;justify-content:center;}
+  .badge-spin{
+    width:min(260px,80%);
+    animation:spin 22s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.badge-spin{animation:none;}}
+
+  /* drip divider */
+  .divider{display:block;width:100%;height:auto;position:relative;line-height:0;}
+  .divider svg{width:100%;height:60px;display:block;}
+  @media(min-width:760px){.divider svg{height:90px;}}
+
+  /* ===== MENU ===== */
+  .menu{background:var(--hoagie-cream);padding:30px 0 90px;}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head .eyebrow{color:var(--steak-red-dark);margin-bottom:10px;}
+  .section-head h2{
+    font-family:'Bungee',sans-serif;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    line-height:1.1;
+    margin-bottom:14px;
+  }
+  .section-head p.note{
+    font-family:'Space Mono',monospace;
+    font-size:0.82rem;
+    background:var(--cheese-gold);
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:6px;
+    border:2px solid var(--char-black);
+  }
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+  @media(max-width:700px){.menu-grid{grid-template-columns:1fr;}}
+  .dish{
+    background:#fff;
+    border:3px solid var(--char-black);
+    border-radius:18px;
+    padding:26px;
+    position:relative;
+    transition:transform .15s ease;
+  }
+  .dish:hover{transform:translate(-3px,-3px);}
+  .dish-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;}
+  .dish h3{font-family:'Bungee',sans-serif;font-size:1.15rem;line-height:1.25;}
+  .price{
+    font-family:'Space Mono',monospace;
+    font-weight:700;
+    background:var(--steak-red);
+    color:#fff;
+    padding:4px 10px;
+    border-radius:6px;
+    font-size:0.95rem;
+    white-space:nowrap;
+  }
+  .dish p{font-size:0.93rem;line-height:1.55;color:#3a3a3a;}
+  .tag{
+    display:inline-block;
+    margin-top:12px;
+    font-family:'Space Mono',monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--pepper-green);
+    font-weight:700;
+  }
+
+  /* ===== STORY ===== */
+  .story{background:var(--grill-brown);color:var(--hoagie-cream);padding:80px 0;}
+  .story-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;align-items:center;}
+  @media(max-width:800px){.story-grid{grid-template-columns:1fr;}}
+  .story h2{
+    font-family:'Bungee',sans-serif;
+    font-size:clamp(1.7rem,3.6vw,2.3rem);
+    color:var(--cheese-gold);
+    line-height:1.15;
+  }
+  .story p{font-size:1.02rem;line-height:1.7;margin-bottom:16px;opacity:0.94;}
+  .stat-row{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px;}
+  .stat .num{font-family:'Bungee',sans-serif;font-size:1.8rem;color:var(--steak-red);}
+  .stat .lbl{font-family:'Space Mono',monospace;font-size:0.72rem;text-transform:uppercase;opacity:0.8;}
+
+  /* ===== HOW IT WORKS ===== */
+  .how{background:var(--hoagie-cream);padding:80px 0 90px;}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media(max-width:760px){.steps{grid-template-columns:1fr;}}
+  .step{
+    background:var(--char-black);
+    color:var(--hoagie-cream);
+    border-radius:18px;
+    padding:28px 24px;
+    position:relative;
+  }
+  .step .step-num{
+    font-family:'Bungee',sans-serif;
+    color:var(--cheese-gold);
+    font-size:2.2rem;
+    line-height:1;
+    margin-bottom:14px;
+  }
+  .step h3{font-family:'Bungee',sans-serif;font-size:1.05rem;margin-bottom:8px;}
+  .step p{font-size:0.9rem;line-height:1.55;opacity:0.85;}
+
+  /* ===== FINAL CTA ===== */
+  .final-cta{
+    background:var(--steak-red);
+    color:var(--hoagie-cream);
+    padding:70px 0;
+    text-align:center;
+  }
+  .final-cta h2{
+    font-family:'Bungee',sans-serif;
+    font-size:clamp(1.9rem,4.5vw,2.8rem);
+    margin-bottom:14px;
+    -webkit-text-stroke:1px var(--char-black);
+  }
+  .final-cta p{margin-bottom:30px;opacity:0.95;font-size:1.05rem;}
+  .final-cta .cta-row{justify-content:center;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--char-black);color:var(--hoagie-cream);padding:48px 0 28px;}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;margin-bottom:32px;}
+  .foot-col h4{font-family:'Bungee',sans-serif;font-size:0.85rem;color:var(--cheese-gold);margin-bottom:10px;}
+  .foot-col p,.foot-col a{font-size:0.88rem;line-height:1.7;opacity:0.85;display:block;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,244,224,0.15);
+    padding-top:20px;
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    opacity:0.6;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">🧀 CHESSY <span>CHEESESTEAKS</span></div>
+    <div class="nav-tag">ANNA NAGAR · CHENNAI · CLOUD KITCHEN</div>
+    <a href="#order" class="nav-cta">ORDER NOW</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow hero-eyebrow">A CLOUD KITCHEN IN ANNA NAGAR, CHENNAI</div>
+      <h1 class="display">CHEESESTEAKS THAT <span class="hl">PULL</span> THEIR WEIGHT.</h1>
+      <p class="sub">Grilled chicken or paneer, sautéed onions and peppers, drowned in molten cheese, stuffed into a toasted hoagie. Cooked fresh per order, never pre-made — delivered hot to your door.</p>
+      <div class="cta-row" id="order">
+        <a class="btn btn-primary" href="https://www.swiggy.com/direct/brand/503695?source=swiggy-direct&subSource=generic" target="_blank" rel="noopener">🛵 Order on Swiggy</a>
+        <a class="btn btn-secondary" href="#" target="_blank" rel="noopener">🍽️ Order on Zomato</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="badge-spin" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="badgeCircle" d="M 100,100 m -78,0 a 78,78 0 1,1 156,0 a 78,78 0 1,1 -156,0"/>
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="#FFB627" stroke="#1B1B1B" stroke-width="4"/>
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-dasharray="2 5"/>
+        <text font-family="Bungee, sans-serif" font-size="11.5" fill="#1B1B1B" letter-spacing="1">
+          <textPath href="#badgeCircle" startOffset="0%">GRILLED FRESH DAILY • ZERO SHORTCUTS • </textPath>
+        </text>
+        <text x="100" y="92" text-anchor="middle" font-family="Bungee, sans-serif" font-size="20" fill="#D62828">100%</text>
+        <text x="100" y="118" text-anchor="middle" font-family="Bungee, sans-serif" font-size="15" fill="#D62828">REAL CHEESE</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="divider">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#1B1B1B" d="M0,0 H1440 V20 C1410,20 1400,80 1380,80 C1360,80 1350,30 1320,30 C1290,30 1280,95 1250,95 C1220,95 1210,40 1180,40 C1150,40 1140,70 1110,70 C1080,70 1070,25 1040,25 C1010,25 1000,85 970,85 C940,85 930,35 900,35 C870,35 860,60 830,60 C800,60 790,20 760,20 C730,20 720,90 690,90 C660,90 650,30 620,30 C590,30 580,75 550,75 C520,75 510,25 480,25 C450,25 440,95 410,95 C380,95 370,40 340,40 C310,40 300,65 270,65 C240,65 230,20 200,20 C170,20 160,80 130,80 C100,80 90,30 60,30 C30,30 20,55 0,55 Z"/>
+    </svg>
+  </div>
+</section>
+
+<section class="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">WHAT'S ON THE GRILL</div>
+      <h2 class="display">Pick your melt.</h2>
+      <span class="note">Sample menu — swap in your live lineup anytime</span>
+    </div>
+
+    <div class="menu-grid">
+      <div class="dish">
+        <div class="dish-top">
+          <h3>The OG Chicken Philly</h3>
+          <span class="price mono">₹249</span>
+        </div>
+        <p>Grilled chicken, sautéed onions &amp; bell peppers, molten cheese blend, toasted hoagie roll.</p>
+        <span class="tag">★ Bestseller</span>
+      </div>
+
+      <div class="dish">
+        <div class="dish-top">
+          <h3>Paneer Cheese Bomb</h3>
+          <span class="price mono">₹229</span>
+        </div>
+        <p>Char-grilled paneer, peppers, spicy mayo, smothered in molten cheese. Pure veg.</p>
+        <span class="tag">🌱 Veg</span>
+      </div>
+
+      <div class="dish">
+        <div class="dish-top">
+          <h3>Mushroom Melt</h3>
+          <span class="price mono">₹219</span>
+        </div>
+        <p>Sautéed mushrooms, caramelized onions, double cheese, toasted hoagie roll.</p>
+        <span class="tag">🌱 Veg</span>
+      </div>
+
+      <div class="dish">
+        <div class="dish-top">
+          <h3>Loaded Cheesy Fries</h3>
+          <span class="price mono">₹179</span>
+        </div>
+        <p>Crisp fries drowned in cheese sauce, grilled onions and a kick of jalapeño.</p>
+        <span class="tag">🔥 Spicy</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#5A2E20" d="M0,0 H1440 V20 C1410,20 1400,80 1380,80 C1360,80 1350,30 1320,30 C1290,30 1280,95 1250,95 C1220,95 1210,40 1180,40 C1150,40 1140,70 1110,70 C1080,70 1070,25 1040,25 C1010,25 1000,85 970,85 C940,85 930,35 900,35 C870,35 860,60 830,60 C800,60 790,20 760,20 C730,20 720,90 690,90 C660,90 650,30 620,30 C590,30 580,75 550,75 C520,75 510,25 480,25 C450,25 440,95 410,95 C380,95 370,40 340,40 C310,40 300,65 270,65 C240,65 230,20 200,20 C170,20 160,80 130,80 C100,80 90,30 60,30 C30,30 20,55 0,55 Z"/>
+    </svg>
+  </div>
+</section>
+
+<section class="story">
+  <div class="wrap story-grid">
+    <div>
+      <h2 class="display">Grilled to order.<br>Melted to oblivion.</h2>
+    </div>
+    <div>
+      <p>No pre-made stock, no reheated sandwiches. Every order at Chessy Cheesesteaks hits the grill only after you tap "order" — fresh bread, real cheese, and a steady hand with the spatula.</p>
+      <p>We run lean as a cloud kitchen so every rupee goes into what's between the bread, not the rent on a dining room.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num display">100%</div><div class="lbl mono">Made fresh</div></div>
+        <div class="stat"><div class="num display">0</div><div class="lbl mono">Pre-made stock</div></div>
+        <div class="stat"><div class="num display">★4.5+</div><div class="lbl mono">Aim every order</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--steak-red-dark);">HOW IT WORKS</div>
+      <h2 class="display">Cheese, delivered.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Pick your melt</h3>
+        <p>Choose your sandwich on Swiggy or Zomato and customize the spice.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>We fire up the grill</h3>
+        <p>Your order is cooked from scratch the moment it lands in our kitchen.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Hot to your door</h3>
+        <p>Tracked delivery straight to you, anywhere around Anna Nagar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2 class="display">Hungry yet?</h2>
+    <p>Order now and get it grilled fresh, melted right, and delivered hot.</p>
+    <div class="cta-row">
+      <a class="btn btn-secondary" href="https://www.swiggy.com/direct/brand/503695?source=swiggy-direct&subSource=generic" target="_blank" rel="noopener">🛵 Order on Swiggy</a>
+      <a class="btn" style="background:var(--char-black);color:var(--hoagie-cream);box-shadow:5px 5px 0 var(--cheese-gold);" href="#" target="_blank" rel="noopener">🍽️ Order on Zomato</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>CHESSY CHEESESTEAKS</h4>
+        <p>Anna Nagar, Chennai<br>Cloud kitchen — delivery only</p>
+      </div>
+      <div class="foot-col">
+        <h4>ORDER</h4>
+        <a href="https://www.swiggy.com/direct/brand/503695?source=swiggy-direct&subSource=generic" target="_blank" rel="noopener">Swiggy →</a>
+        <a href="#" target="_blank" rel="noopener">Zomato →</a>
+      </div>
+      <div class="foot-col">
+        <h4>HOURS</h4>
+        <p>12:00 PM – 11:00 PM<br>All days</p>
+      </div>
+      <div class="foot-col">
+        <h4>FOLLOW</h4>
+        <a href="#" target="_blank" rel="noopener">Instagram →</a>
+        <a href="#" target="_blank" rel="noopener">WhatsApp →</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Chessy Cheesesteaks. All rights reserved.</span>
+      <span>FSSAI Lic. No. [add yours here]</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
